@@ -16,6 +16,7 @@ import Modal from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/ToastContainer';
 import { getDeliveryTax } from '@/utils/delivery';
 import { formatOrderText as formatOrderTextUtil } from '@/utils/orderFormatter';
+import { escapeHtml } from '@/utils/escapeHtml';
 import { isChunkLoadError } from '@/utils/chunkLoad';
 import { EditOrderForm } from '@/components/features/admin/EditOrderForm';
 
@@ -353,7 +354,7 @@ const ListOrdersTab: React.FC<ListOrdersTabProps> = ({ listId }) => {
               .map((dt, groupIndex) => `
               <div class="delivery-group ${groupIndex === 0 ? 'first-group' : ''}">
                 <div class="delivery-header">
-                  <h2 class="delivery-title">${dt.denumire}</h2>
+                  <h2 class="delivery-title">${escapeHtml(dt.denumire)}</h2>
                   <p class="delivery-count">${ordersByDeliveryTypeId[dt.id].length} ${ordersByDeliveryTypeId[dt.id].length === 1 ? 'comandă' : 'comenzi'}</p>
                 </div>
                 ${ordersByDeliveryTypeId[dt.id]
@@ -379,7 +380,7 @@ const ListOrdersTab: React.FC<ListOrdersTabProps> = ({ listId }) => {
                   })
                   .map((order) => `
                   <div class="order">
-                    <div class="order-content">${formatOrderText(order).replace(/\n/g, '<br>')}</div>
+                    <div class="order-content">${escapeHtml(formatOrderText(order)).replace(/\n/g, '<br>')}</div>
                   </div>
                 `).join('')}
               </div>
@@ -433,7 +434,7 @@ const ListOrdersTab: React.FC<ListOrdersTabProps> = ({ listId }) => {
               })
               .map((order) => `
               <div class="order">
-                <div class="order-content">${formatOrderText(order).replace(/\n/g, '<br>')}</div>
+                <div class="order-content">${escapeHtml(formatOrderText(order)).replace(/\n/g, '<br>')}</div>
               </div>
             `).join('') : 
             '<p>Nu există comenzi pentru această listă.</p>'}
@@ -566,7 +567,7 @@ const ListOrdersTab: React.FC<ListOrdersTabProps> = ({ listId }) => {
         <body>
           <h1>Total Comenzi per Produs</h1>
           <div class="subtitle">${dateStr}</div>
-          ${items.map(item => `<div class="row"><div class="name">${item.name}</div><div class="qty">${item.quantity}</div></div>`).join('')}
+          ${items.map(item => `<div class="row"><div class="name">${escapeHtml(item.name)}</div><div class="qty">${item.quantity}</div></div>`).join('')}
         </body>
       </html>`);
     printWindow.document.close();
